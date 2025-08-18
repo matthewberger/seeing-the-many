@@ -1,0 +1,39 @@
+4 3 GfsSimulation GfsBox GfsGEdge {} {
+  Time { end = 1 dtmax = 5e-3 }
+  Refine 7
+
+  # The tracer T is used to track both phases
+  VariableTracerVOF {} T
+ 
+  # The initial sinusoidal interface (translated by 0.5 along the y-axis)
+  InitFraction {} T (0.05*cos (2.*M_PI*x) + y) { ty = 0.5 }
+
+  AdaptVorticity { istep = 1 } { maxlevel = 7 cmax = 2e-2 }
+  AdaptGradient { istep = 1 } { maxlevel = 7 cmax = 1e-2 } T
+
+  # The dynamic viscosity for both phases
+  SourceViscosity {} 0.00313
+
+  # This defines the inverse of the density of the fluids as a
+  # function of T
+  PhysicalParams { alpha = 1./(T*1.225 + (1. - T)*0.1694) }
+
+  # We also need gravity
+  Source {} V -9.81
+
+  OutputTime { istep = 10 } times.txt
+  OutputSimulation { istep = 10 } out-%f.vtk { format = VTK }
+  OutputPPM { istep = 2 } { ppm2mpeg > vort.mpg} {
+    min = -30 max = 30 v = Vorticity
+  }
+  OutputPPM { istep = 2 } { ppm2mpeg > t.mpg } {
+    min = 0 max = 1 v = T
+  }
+}
+GfsBox {}
+GfsBox {}
+GfsBox {}
+GfsBox {}
+1 2 top
+2 3 top
+1 4 bottom

@@ -1,0 +1,26 @@
+Define FRAMEPERIOD 0.02
+4 3 GfsSimulation GfsBox GfsGEdge {} {
+  Time { end = 10 }
+  RefineSolid 9
+  Solid shape.gts { rz = -3 }
+  Init {} { U = 1 }
+  AdaptVorticity { istep = 1 } { maxlevel = 8 cmax = 5e-2 }
+
+  SourceDiffusion {} U 0.0005
+  SourceDiffusion {} V 0.0005
+  
+  OutputTime { step = FRAMEPERIOD } stderr
+
+  OutputSimulation { step = 0.05 } out-%f.vtk { format = VTK }
+
+  OutputPPM { step = 0.01 } { ppm2mpeg > vort.mpg } {
+    min = -10 max = 10 v = Vorticity 
+  }
+}
+GfsBox { left = GfsBoundaryInflowConstant 1 }
+GfsBox { }
+GfsBox { }
+GfsBox { right = GfsBoundaryOutflow }
+1 2 right
+2 3 right
+3 4 right

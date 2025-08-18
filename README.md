@@ -1,4 +1,4 @@
-# seeing-the-many
+# Seeing the Many: Exploring Parameter Distributions Conditioned on Features in Surrogates
 
 This project contains the source code for our paper "Seeing the Many: Exploring Parameter Distributions Conditioned on Features in Surrogates".
 
